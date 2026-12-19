@@ -29,15 +29,8 @@ const art=`<svg class="art" viewBox="0 0 600 460" role="img" aria-label="Atom wi
 
 /* ---------- views ---------- */
 function home(){
- const written=Object.keys(BOOK).length,tq=Object.values(BOOK).reduce((a,b)=>a+b.topics.reduce((x,t)=>x+(t.mcq||[]).length+(t.short||[]).length+(t.worked||[]).length,0),0);
- V.innerHTML=`<section class="hero"><div class="wrap"><div>
- <div class="logo"><span>your logo</span><small>Logo spot ready for your own logo</small></div>
- <h1>Physicstos</h1>
- <p class="sub">Every part of physics, explained step by step, in plain words.</p>
- <a class="cta" href="#sections">Start reading →</a>
- <div class="by"><i></i>Developed by Santosh Thapa</div></div>
- <div>${art}</div></div></section>
- <section class="stats"><div class="wrap"><div><b>${S.length}</b><span>sections</span></div><div><b>${CH.length}</b><span>chapters</span></div><div><b>${CH.reduce((a,c)=>a+c.tp.length,0)}</b><span>topics planned</span></div><div><b>${tq}</b><span>questions so far, in ${written} chapters</span></div></div></section>
+ const written=Object.keys(BOOK).length,tq=Object.values(BOOK).reduce((a,b)=>a+b.topics.reduce((x,t)=>x+(t.mcq||[]).length+(t.short||[]).length+(t.worked||[]).length+(t.num||[]).length,0),0);
+ V.innerHTML=`<section class="stats"><div class="wrap"><div><b>${S.length}</b><span>sections</span></div><div><b>${CH.length}</b><span>chapters</span></div><div><b>${CH.reduce((a,c)=>a+c.tp.length,0)}</b><span>topics, each with a 3D voice lesson</span></div><div><b>${tq}</b><span>practice questions and solved numericals</span></div></div></section>
  <section class="band" id="sections"><div class="wrap"><h2>Choose a section</h2><p class="lead">Six parts that take you from the basics of measurement all the way to quarks and the Big Bang. Tap one to see its chapters.</p>
  <div class="grid">${S.map(s=>`<a class="card" href="#sec-${s.id}" style="background:${s.c}"><h3>${s.name}</h3><p>${s.d}</p><span class="n">Chapters ${s.ch[0][0]}–${s.ch[s.ch.length-1][0]}</span><svg viewBox="0 0 120 120" aria-hidden="true">${s.icon}</svg></a>`).join('')}
  <a class="card" href="#toolkit" style="background:#0b1020"><h3>Physics Toolkit</h3><p>Units, prefixes, constants, conversions, Greek letters and the math you need, all on one page.</p><span class="n">Reference</span><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="20" y="20" width="80" height="80" rx="12" fill="none" stroke="#fff" stroke-width="8"/><path d="M40 50h40M40 70h25" stroke="#fff" stroke-width="8"/></svg></a></div></div></section>
