@@ -1,0 +1,79 @@
+/* Physicstos · Chapters 12–13: numerical problems, and short questions turned into option-based practice questions. Original. g = 9.80 m/s², GM_E = 3.98 × 10¹⁴ m³/s². */
+(()=>{const R=String.raw,B=window.PT_CH;const N=(n,i,arr)=>{const t=B[n].topics[i-1];t.num=(t.num||[]).concat(arr)};
+const S=(q,a,s)=>({q,a,s,lvl:'S'}),L=(q,a,s)=>({q,a,s,lvl:'L'});
+const M=(n,i,list)=>{const t=B[n].topics[i-1],sh=t.short||[];t.mcq=(t.mcq||[]).concat(list.map(([j,o,a])=>({q:sh[j].q,o,a,s:sh[j].a})));const used=new Set(list.map(x=>x[0]));t.short=sh.filter((_,j)=>!used.has(j));if(!t.short.length)delete t.short};
+M(12,1,[[0,["The water is cold","Pressure grows with depth (ρgh)","Chlorine","Less oxygen"],1],[1,["Yes, bigger lakes have more pressure","No, only on depth and density","Only for salt water","Yes, smaller lakes have more pressure"],1]]);
+M(12,2,[[0,["Steel is lighter than water","Its hollow hull makes its average density less than water's","Water pushes only on metal","Ships have engines"],1],[1,["No, only in liquids","Yes, equal to the weight of air displaced","Only at high altitude","Only for balloons"],1]]);
+M(12,3,[[0,["The water gets heavier","Av is constant, so smaller A means larger v","Pressure drops in the tap","Friction disappears"],1],[1,["Yes, exactly","Not in this simple form; ρAv stays constant","Only for hot gases","Only at high speed"],1]]);
+M(12,4,[[0,["In the wide part","In the narrow part, where the fluid is faster","The same everywhere","It depends on gravity only"],1],[1,["Conservation of momentum","Conservation of energy","Newton's third law","Conservation of charge"],1]]);
+M(12,5,[[0,["The density of a fluid","Internal friction that resists layers sliding past each other","How fast a fluid flows","The pressure of a fluid"],1],[1,["It cools the fluid","It increases drag, energy loss, vibration and noise","It makes flow faster","It removes friction"],1]]);
+M(13,1,[[0,["Halves","Quarters","Doubles","Stays the same"],1],[1,["No","Yes, with exactly the same force","Yes, but much less","Only if the apple is large"],1]]);
+M(13,2,[[0,["There is no gravity in orbit","They and the station fall together, so nothing pushes on them","They are too far away","The station shields gravity"],1],[1,["Halves","Drops to a quarter","Doubles","Stays the same"],1]]);
+M(13,3,[[0,["Because gravity repels","Because U = 0 is set at infinity, and bound masses have less energy","It is a mistake","Because mass is negative"],1],[1,["No, they disagree","Yes, for small height changes it gives mgΔy","Only on the Moon","Only for large heights"],1]]);
+M(13,4,[[0,["There is no gravity there","It falls constantly but moves sideways fast enough to keep missing Earth","Its engines hold it up","Air holds it up"],1],[1,["Yes, it must go faster","No: v = √(GM/r) doesn't depend on its mass","Yes, it must go slower","Only for very heavy satellites"],1]]);
+M(13,5,[[0,["Farthest from the Sun","Closest to the Sun (perihelion)","Speed is constant","Halfway"],1],[1,["Conservation of energy","Conservation of angular momentum","Conservation of charge","Newton's third law"],1]]);
+M(13,6,[[0,["Yes, heavier rockets need more","No, the mass cancels","Yes, lighter rockets need more","Only for small rockets"],1],[1,["It is too cold","Its escape speed is low, so gas molecules leak away","It has no gravity","The Sun blew it away in one day"],1]]);
+M(13,7,[[0,["The surface of the black hole","The boundary from inside which nothing, not even light, escapes","The edge of the galaxy","Where time stops for everyone"],1],[1,["Earth would be swallowed","No, gravity outside depends only on the same mass","Earth would fly away","The year would get much shorter"],1]]);
+
+N(12,1,[
+S("What is the mass of 2.0 m³ of water?","2000 kg",[R`\(m = \rho V = 1000\times2.0 = 2000\) kg.`]),
+S("Find the gauge and absolute pressure 10 m below the surface of fresh water.","98 kPa gauge; 199 kPa absolute",[R`Gauge: \(\rho gh = 1000(9.8)(10) = 9.8\times10^4\) Pa.`,R`Absolute: add \(1.01\times10^5\) Pa: \(1.99\times10^5\) Pa.`]),
+S("A 60 kg woman balances on one high heel of area 1.0 cm². Find the pressure on the floor.",R`\(5.9\times10^6\) Pa`,[R`\(p = mg/A = 588/1.0\times10^{-4} = 5.9\times10^6\) Pa: far more than an elephant's foot.`]),
+S("Show that a 760 mm column of mercury (ρ = 13 600 kg/m³) gives one atmosphere.",R`\(1.01\times10^5\) Pa`,[R`\(p = \rho gh = 13\,600(9.8)(0.760) = 1.01\times10^5\) Pa ✓.`]),
+L("A hydraulic lift has a small piston of radius 2.0 cm and a large piston of radius 20 cm. What force on the small piston lifts a 1500 kg car? How far must the small piston move to raise the car 10 cm?","147 N; 10 m",[R`Equal pressure: \(F_1/A_1 = F_2/A_2\); area ratio \((20/2)^2 = 100\).`,R`\(F_1 = 14\,700/100 = 147\) N.`,R`Volume moved is the same: \(d_1 = 100\times0.10 = 10\) m. Force is gained, work is not.`]),
+L("A submarine window 0.30 m across is 200 m deep in seawater (ρ = 1025 kg/m³). Find the gauge pressure and the net force on the window (air inside at 1 atm).",R`\(2.0\times10^6\) Pa; \(1.4\times10^5\) N`,[R`\(p = 1025(9.8)(200) = 2.01\times10^6\) Pa.`,R`Area: \(\pi(0.15)^2 = 0.0707\ \text{m}^2\).`,R`\(F = 2.01\times10^6\times0.0707 = 1.42\times10^5\) N, about 14 tonnes' weight.`]),
+L("A U-tube holds water. Oil (ρ = 800 kg/m³) is poured into one arm, forming a 10 cm column. How much higher is the oil's top surface than the water surface in the other arm?","2.0 cm",[R`At the oil–water interface level, pressures in both arms are equal: \(\rho_{\rm oil}gh_{\rm oil} = \rho_wgh_w\).`,R`\(h_w = 800(10)/1000 = 8.0\) cm of water above the interface.`,R`Difference: \(10 - 8.0 = 2.0\) cm.`])]);
+N(12,2,[
+S("A 0.50 m³ block is fully under water. Find the buoyant force.","4900 N",[R`\(B = \rho_wVg = 1000(0.50)(9.8) = 4900\) N.`]),
+S("What fraction of an iceberg (ρ = 917 kg/m³) floats below the surface of seawater (ρ = 1025 kg/m³)?","89%",[R`Floating: \(\rho_{\rm ice}V = \rho_wV_{\rm sub}\).`,R`\(V_{\rm sub}/V = 917/1025 = 0.89\).`]),
+L("A rock weighs 10 N in air and 6.0 N when hung in water. Find its volume and density.",R`\(4.1\times10^{-4}\ \text{m}^3\); 2500 kg/m³`,[R`Buoyant force \(= 10 - 6.0 = 4.0\) N \(= \rho_wVg\).`,R`\(V = 4.0/9800 = 4.1\times10^{-4}\ \text{m}^3\).`,R`\(\rho = m/V = (10/9.8)/4.1\times10^{-4} = 2500\) kg/m³.`]),
+L("A helium balloon has volume 4.0 m³ (air 1.20 kg/m³, helium 0.18 kg/m³). What is the most it can lift, including its own skin?","about 4.1 kg (40 N net lift)",[R`Buoyancy: \(1.20(4.0)(9.8) = 47.0\) N.`,R`Helium weight: \(0.18(4.0)(9.8) = 7.1\) N.`,R`Net lift: 40 N, i.e. 4.1 kg total of skin and payload.`]),
+L("A wooden raft 2.0 m × 3.0 m × 0.20 m has density 600 kg/m³. How deep does it float, and what extra mass can it carry before its top reaches the water?","0.12 m; 480 kg",[R`Mass: \(600\times1.2 = 720\) kg. Floating: \(1000(6.0)d = 720\) → \(d = 0.12\) m.`,R`Fully submerged it displaces 1200 kg of water.`,R`Extra load: \(1200 - 720 = 480\) kg.`])]);
+N(12,3,[
+S("Water at 2.0 m/s flows from a 4.0 cm diameter pipe into a 2.0 cm one. Find the new speed.","8.0 m/s",[R`\(A_1v_1 = A_2v_2\); area ratio \((4/2)^2 = 4\).`,R`\(v_2 = 4\times2.0 = 8.0\) m/s.`]),
+S("Water leaves a 1.0 cm² tap at 3.0 m/s. Find the flow rate in L/s.","0.30 L/s",[R`\(Q = Av = 10^{-4}\times3.0 = 3.0\times10^{-4}\ \text{m}^3/\text{s} = 0.30\) L/s.`]),
+L("Blood flows at 30 cm/s in the aorta (radius 1.0 cm). It spreads into capillaries with a total cross-section of 2000 cm². Find the speed in the capillaries.","0.047 cm/s",[R`\(Q = \pi(1.0)^2(30) = 94\ \text{cm}^3/\text{s}\).`,R`\(v = 94/2000 = 0.047\) cm/s: slow enough for oxygen exchange.`]),
+L("A 2.0 cm diameter hose fills a 20 L bucket in 40 s. Find the water speed in the hose and from a 0.50 cm nozzle.","1.6 m/s; 25 m/s",[R`\(Q = 0.020/40 = 5.0\times10^{-4}\ \text{m}^3/\text{s}\).`,R`Hose: \(v = Q/(\pi(0.010)^2) = 1.6\) m/s.`,R`Nozzle: area 16 times smaller → 25 m/s.`])]);
+N(12,4,[
+S("Water speeds up from 2.0 to 6.0 m/s along a horizontal pipe. How much does the pressure drop?","16 kPa",[R`\(\Delta p = \tfrac12\rho(v_2^2 - v_1^2) = 500(36 - 4) = 1.6\times10^4\) Pa.`]),
+S("Water leaks from a hole 5.0 m below the surface of an open tank. Find its speed.","9.9 m/s",[R`Torricelli: \(v = \sqrt{2gh} = \sqrt{98} = 9.9\) m/s.`]),
+L("A Venturi meter carrying water narrows from 10 cm² to 2.0 cm². The pressure difference is 12 kPa. Find the speeds and the flow rate.","1.0 m/s and 5.0 m/s; 1.0 L/s",[R`Continuity: \(v_2 = 5v_1\).`,R`Bernoulli: \(\tfrac12(1000)(25v_1^2 - v_1^2) = 12\,000\) → \(v_1^2 = 1.0\).`,R`\(v_1 = 1.0\) m/s, \(v_2 = 5.0\) m/s; \(Q = 10^{-3}\ \text{m}^3/\text{s}\).`]),
+L("A 30 m/s wind blows over a flat 200 m² roof; the air inside is still. Estimate the upward force on the roof (air 1.2 kg/m³).",R`about \(1.1\times10^5\) N`,[R`Pressure difference: \(\tfrac12\rho v^2 = \tfrac12(1.2)(900) = 540\) Pa.`,R`Force: \(540\times200 = 1.1\times10^5\) N, enough to lift a roof off.`]),
+L("A water tower's surface is 30 m above a tap. Find the gauge pressure at the closed tap and the speed of water from the open tap (ignore friction).","294 kPa; 24 m/s",[R`Closed: \(\rho gh = 1000(9.8)(30) = 2.94\times10^5\) Pa.`,R`Open: \(v = \sqrt{2gh} = \sqrt{588} = 24\) m/s.`])]);
+N(12,5,[
+S("Water (ρ = 1000 kg/m³, η = 1.0 × 10⁻³ Pa·s) flows at 0.50 m/s in a 2.0 cm pipe. Find the Reynolds number. Is the flow laminar?","10 000: turbulent",[R`\(Re = \rho vD/\eta = 1000(0.50)(0.020)/10^{-3} = 10\,000\).`,R`Above about 2000, so turbulent.`]),
+L("By Poiseuille's law, flow rate ∝ r⁴ for the same pressure difference. If a blood vessel narrows by 10% in radius, by what percentage does the flow drop? What if the radius halves?","34%; to 1/16",[R`\(0.90^4 = 0.66\): the flow drops by 34%.`,R`Halving: \((1/2)^4 = 1/16\). Small narrowing has a big effect, which is why plaque in arteries is dangerous.`])]);
+
+N(13,1,[
+S("Find the gravitational force between two 1000 kg masses 2.0 m apart.",R`\(1.7\times10^{-5}\) N`,[R`\(F = 6.67\times10^{-11}\times10^6/4.0 = 1.7\times10^{-5}\) N.`]),
+S("Find the force between Earth (5.97 × 10²⁴ kg) and the Moon (7.35 × 10²² kg), 3.84 × 10⁸ m apart.",R`\(2.0\times10^{20}\) N`,[R`\(F = \dfrac{(6.67\times10^{-11})(5.97\times10^{24})(7.35\times10^{22})}{(3.84\times10^8)^2} = 2.0\times10^{20}\) N.`]),
+S("Two masses are moved three times as far apart. How does the force change?","It becomes 1/9 as large",[R`\(F \propto 1/r^2\): \(1/3^2 = 1/9\).`]),
+L("Where between Earth and the Moon do their gravitational pulls cancel? (Earth's mass is 81.2 times the Moon's; distance 3.84 × 10⁸ m.)",R`\(3.46\times10^8\) m from Earth (90% of the way)`,[R`\(GM/x^2 = Gm/(d - x)^2\) → \(x/(d - x) = \sqrt{81.2} = 9.01\).`,R`\(x = 9.01d/10.01 = 0.900d = 3.46\times10^8\) m.`]),
+L("Masses of 2.0 kg at (0, 0), 1.0 kg at (1.0, 0) m and 1.0 kg at (0, 1.0) m. Find the net gravitational force on the 2.0 kg mass.",R`\(1.9\times10^{-10}\) N at 45°`,[R`Each pull: \(G(2.0)(1.0)/1.0^2 = 1.33\times10^{-10}\) N, one along +x, one along +y.`,R`Net: \(\sqrt2\times1.33\times10^{-10} = 1.9\times10^{-10}\) N, at 45° between them.`])]);
+N(13,2,[
+S("Find g on Mars (M = 6.42 × 10²³ kg, R = 3.39 × 10⁶ m).","3.7 m/s²",[R`\(g = GM/R^2 = (6.67\times10^{-11})(6.42\times10^{23})/(3.39\times10^6)^2 = 3.7\) m/s².`]),
+S("What is g at a distance of two Earth radii from Earth's centre?","2.45 m/s²",[R`\(g \propto 1/r^2\): \(9.8/4 = 2.45\) m/s².`]),
+L("At what height above Earth's surface is g half its surface value? (R = 6370 km)","2640 km",[R`\(g(r) = g_0(R/r)^2 = g_0/2\) → \(r = \sqrt2R\).`,R`\(h = (\sqrt2 - 1)R = 0.414\times6370 = 2640\) km.`]),
+L("Use g = 9.80 m/s² and R = 6.37 × 10⁶ m to find Earth's mass.",R`\(5.96\times10^{24}\) kg`,[R`\(g = GM/R^2\) → \(M = gR^2/G\).`,R`\(M = 9.80(6.37\times10^6)^2/6.67\times10^{-11} = 5.96\times10^{24}\) kg.`])]);
+N(13,3,[
+S("Find the gravitational PE of a 1000 kg satellite on Earth's surface (U = 0 at infinity).",R`\(-6.25\times10^{10}\) J`,[R`\(U = -GMm/R = -(3.98\times10^{14})(1000)/6.37\times10^6 = -6.25\times10^{10}\) J.`]),
+L("How much does the PE of a 1000 kg satellite rise when it is lifted from the surface to 400 km? Compare with mgh.",R`\(3.69\times10^9\) J; mgh would give \(3.92\times10^9\) J`,[R`\(\Delta U = GMm\left(\dfrac1R - \dfrac1{R + h}\right) = 3.98\times10^{17}\left(\dfrac{1}{6.37\times10^6} - \dfrac{1}{6.77\times10^6}\right)\).`,R`\(= 3.98\times10^{17}\times9.28\times10^{-9} = 3.69\times10^9\) J.`,R`\(mgh = 1000(9.8)(4.0\times10^5) = 3.92\times10^9\) J: 6% too high, because g weakens with height.`])]);
+N(13,4,[
+S("Find the speed of a satellite in a circular orbit 400 km above Earth (r = 6.77 × 10⁶ m).","7.67 km/s",[R`\(v = \sqrt{GM/r} = \sqrt{3.98\times10^{14}/6.77\times10^6} = 7670\) m/s.`]),
+S("Find the period of that orbit.","92 min",[R`\(T = 2\pi r/v = 2\pi(6.77\times10^6)/7670 = 5550\) s = 92 min.`]),
+L("Find the radius, height and speed of a geostationary orbit (period 86 164 s).","r = 4.22 × 10⁷ m; height 35 800 km; 3.07 km/s",[R`\(r^3 = GMT^2/4\pi^2 = 3.98\times10^{14}(86\,164)^2/39.5 = 7.49\times10^{22}\).`,R`\(r = 4.22\times10^7\) m; height \(4.22\times10^7 - 6.37\times10^6 = 3.58\times10^7\) m.`,R`\(v = 2\pi r/T = 3070\) m/s.`]),
+L("Find the total energy of a 500 kg satellite in a circular orbit of radius 7.0 × 10⁶ m.",R`\(-1.42\times10^{10}\) J`,[R`\(K = \tfrac12mv^2 = GMm/2r\); \(U = -GMm/r\).`,R`\(E = -GMm/2r = -(3.98\times10^{14})(500)/(1.4\times10^7) = -1.42\times10^{10}\) J.`])]);
+N(13,5,[
+S("Mars orbits at 1.52 AU. Find its year.","1.87 Earth years",[R`\(T^2 = a^3\) (years, AU): \(T = 1.52^{1.5} = 1.87\) yr.`]),
+S("A planet takes 8.0 years to orbit the Sun. Find its average distance.","4.0 AU",[R`\(a^3 = 64\) → \(a = 4.0\) AU.`]),
+L("A comet has perihelion 0.60 AU and aphelion 35 AU. Find its period and the ratio of its fastest to slowest speed.","75 years; 58",[R`Semi-major axis \(a = (0.60 + 35)/2 = 17.8\) AU.`,R`\(T = 17.8^{1.5} = 75\) yr (this is Halley's comet).`,R`Angular momentum: \(v_pr_p = v_ar_a\) → ratio \(35/0.60 = 58\).`]),
+L("Jupiter's moon Io orbits at 4.22 × 10⁸ m with a period of 1.769 days. Find Jupiter's mass.",R`\(1.90\times10^{27}\) kg`,[R`\(T = 1.769\times86\,400 = 1.528\times10^5\) s.`,R`\(M = 4\pi^2a^3/(GT^2) = 39.5(7.52\times10^{25})/(6.67\times10^{-11}\times2.335\times10^{10})\).`,R`\(M = 1.90\times10^{27}\) kg (about 320 Earths).`])]);
+N(13,6,[
+S("Find Earth's escape speed.","11.2 km/s",[R`\(v = \sqrt{2GM/R} = \sqrt{2(3.98\times10^{14})/6.37\times10^6} = 1.12\times10^4\) m/s.`]),
+S("Find the Moon's escape speed (M = 7.35 × 10²² kg, R = 1.74 × 10⁶ m).","2.4 km/s",[R`\(v = \sqrt{2(6.67\times10^{-11})(7.35\times10^{22})/1.74\times10^6} = 2.37\) km/s.`]),
+L("A probe is fired straight up from Earth at 5.0 km/s (no air). How high does it go? Compare with v²/2g.","1590 km (v²/2g wrongly gives 1280 km)",[R`Energy: \(\tfrac12v^2 - GM/R = -GM/r\).`,R`\(1.25\times10^7 - 6.25\times10^7 = -5.0\times10^7\) → \(r = 3.98\times10^{14}/5.0\times10^7 = 7.96\times10^6\) m.`,R`Height: \(7.96\times10^6 - 6.37\times10^6 = 1.59\times10^6\) m.`,R`Constant-g formula: \(25\times10^6/19.6 = 1.28\times10^6\) m, too low because g weakens with height.`])]);
+N(13,7,[
+S("Find the Schwarzschild radius of a 10-solar-mass black hole (M_sun = 2.0 × 10³⁰ kg).","30 km",[R`\(R_S = 2GM/c^2 = 2(6.67\times10^{-11})(2.0\times10^{31})/(9.0\times10^{16}) = 2.96\times10^4\) m.`]),
+S("Find Earth's Schwarzschild radius.","8.9 mm",[R`\(R_S = 2(3.98\times10^{14})/9.0\times10^{16} = 8.9\times10^{-3}\) m.`]),
+L("Find the average density of a 1-solar-mass black hole within its Schwarzschild radius.",R`\(1.9\times10^{19}\) kg/m³`,[R`\(R_S = 2.96\) km.`,R`Volume \(\tfrac43\pi(2.96\times10^3)^3 = 1.08\times10^{11}\ \text{m}^3\).`,R`\(\rho = 2.0\times10^{30}/1.08\times10^{11} = 1.9\times10^{19}\) kg/m³: denser than an atomic nucleus.`])]);
+})();

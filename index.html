@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physicstos</title>
+<meta name="claude:search" content="Physicstos is a complete digital physics book website in plain, easy language, from units and vectors to particle physics and cosmology. Readers open colourful section cards, pick a chapter and work through notes, full step-by-step derivations, figures, interactive animations, history, video lessons, worked numericals, short questions and multiple-choice practice with hidden solutions. A search bar finds any word on the site; also known as an online physics textbook or study notes.">
+<link rel="stylesheet" href="vendor/fonts/fonts.css">
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<meta name="description" content="Physicstos: a complete, free university physics textbook with voice video lessons, step-by-step derivations, practice questions and 885 solved numericals. Developed by Santosh Thapa.">
+<meta name="author" content="Santosh Thapa">
+<link rel="canonical" href="https://thapasunny301-blip.github.io/physicstos/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Physicstos">
+<meta property="og:title" content="Physicstos — University Physics, explained step by step">
+<meta property="og:description" content="44 chapters, voice video lessons, practice questions and 885 solved numericals. Developed by Santosh Thapa.">
+<meta property="og:url" content="https://thapasunny301-blip.github.io/physicstos/">
+<meta property="og:image" content="https://thapasunny301-blip.github.io/physicstos/cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thapasunny301-blip.github.io/physicstos/cover.jpg">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#141c46">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Physicstos">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" href="icons/icon-32.png">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0f1f);--soft:light-dark(#f1f4fb,#131a31);--soft2:light-dark(#e6ebf7,#1b2442);--ink:light-dark(#0a0f24,#f4f6fc);--mute:light-dark(#3a4460,#c3cbe2);--line:light-dark(#dde3f0,#26304f);--blue:#2448d8;--deep:light-dark(#1634b4,#0d1a5c);--hot:#ff5a36;--ok:#12a150;--bad:#e5383b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17.5px/1.7 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+.katex{font-size:1.12em}
+h1,h2,h3,h4{font-family:Sora,Inter,sans-serif;line-height:1.12;margin:0}
+a{color:inherit}button,input,select{font:inherit}button{cursor:pointer}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:84px}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:100;isolation:isolate;background:var(--deep);color:#fff;box-shadow:0 2px 12px #0004}
+.top .wrap{display:flex;align-items:center;gap:14px;min-height:66px;flex-wrap:wrap;padding-block:8px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 21px Sora,sans-serif}
+.brand svg{width:32px;height:32px}
+.navl{display:flex;gap:4px;margin-left:auto}
+.navl a{text-decoration:none;padding:10px 12px;border-radius:10px;font-weight:500;font-size:15px}
+.navl a:hover{background:#ffffff22}
+.sbox{flex:1 1 200px;min-width:170px;max-width:380px;position:relative}
+.sbox input{width:100%;height:44px;border-radius:22px;border:0;padding:0 16px 0 42px;font-size:16px;background:#ffffff24;color:#fff}
+.sbox input::placeholder{color:#ffffffb8}
+.sbox input:focus{background:#fff;color:#0f1630;outline:none}
+.sbox svg{position:absolute;left:14px;top:13px;width:18px;height:18px;opacity:.85;pointer-events:none}
+.sbox input:focus+svg{color:#0f1630}
+.res{position:absolute;right:0;width:min(560px,92vw);top:52px;background:var(--bg);color:var(--ink);border-radius:16px;box-shadow:0 20px 60px #0005;max-height:72vh;overflow:auto;display:none}
+.res.on{display:block}
+.res a{display:block;padding:12px 16px;text-decoration:none;border-bottom:1px solid var(--line)}
+.res a:hover,.res a.sel{background:var(--soft)}
+.res b{display:block;font-weight:600}.res small{color:var(--mute);font-size:14px;display:block}
+.res em{font-style:normal;background:#ff5a3633;border-radius:3px}
+.res p{margin:0;padding:16px;color:var(--mute)}
+.res .rh{padding:8px 16px;font-size:13px;color:var(--mute);background:var(--soft)}
+@media(max-width:1180px) and (min-width:721px){.navl a{padding:10px 8px;font-size:14.5px}.setb span{display:none}.brand{font-size:19px}}
+@media(max-width:900px) and (min-width:721px){.navl a[href='#home']{display:none}}
+@media(max-width:720px){.top{position:static}.top .wrap{gap:8px}.navl a{padding:8px 7px;font-size:14px}.brand{font-size:19px}.sbox{flex:1 1 100%;order:3}.res{left:0;right:auto;width:100%}html{scroll-padding-top:10px}}
+</style>
+<a class="skip" href="#view">Skip to the book</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#home" aria-label="Physicstos home">
+      <svg viewBox="0 0 40 40" fill="none" stroke="#fff" stroke-width="2.2"><ellipse cx="20" cy="20" rx="17" ry="7"/><ellipse cx="20" cy="20" rx="17" ry="7" transform="rotate(60 20 20)"/><ellipse cx="20" cy="20" rx="17" ry="7" transform="rotate(120 20 20)"/><circle cx="20" cy="20" r="3.4" fill="#ff5a36" stroke="none"/></svg>
+      Physicstos
+    </a>
+    <nav class="navl" aria-label="Main"><a href="#home">Home</a><a href="#sections">Sections</a><a href="#contents">Contents</a><a href="#toolkit">Toolkit</a><a href="#glossary">Glossary</a></nav>
+    <div class="setw appw"><button class="setb" id="appb" type="button" aria-expanded="false" aria-controls="appp" title="Install app and read offline" aria-label="Install app and read offline"><b>⤓</b><span>App</span></button>
+    <div class="setp" id="appp" hidden>
+      <h3>Physicstos as an app</h3>
+      <p class="app-st" id="app-status" role="status"></p>
+      <div class="sg"><span>Install</span><button class="app-btn" id="app-install" type="button" hidden>Install app</button><small id="app-how"></small></div>
+      <div class="sg"><span>Read offline</span><button class="app-btn" id="app-save" type="button">Save the whole book for offline</button><progress id="app-prog" hidden></progress><small id="app-note"></small></div>
+    </div></div>
+    <div class="setw"><button class="setb" id="setb" type="button" aria-expanded="false" aria-controls="setp" title="Reading settings" aria-label="Reading settings"><b>Aa</b><span>Reading</span></button>
+    <div class="setp" id="setp" hidden>
+      <h3>Make reading comfortable</h3>
+      <div class="sg"><span>Text size</span><div class="seg" data-set="fz"><button data-v="0.9">A−</button><button data-v="1">A</button><button data-v="1.15">A+</button><button data-v="1.3">A++</button></div></div>
+      <div class="sg"><span>Colours</span><div class="seg" data-set="theme"><button data-v="auto">Auto</button><button data-v="light">Light</button><button data-v="dark">Dark</button><button data-v="sepia">Paper</button></div></div>
+      <div class="sg"><span>Easy-read font and spacing</span><div class="seg" data-set="easy"><button data-v="0">Off</button><button data-v="1">On</button></div><small>A font made for low vision and dyslexia, with more space between letters and lines.</small></div>
+      <div class="sg"><span>Reading ruler</span><div class="seg" data-set="ruler"><button data-v="0">Off</button><button data-v="1">On</button></div><small>A soft band follows your pointer to keep your place.</small></div>
+      <div class="sg"><span>Revision mode</span><div class="seg" data-set="rev"><button data-v="0">Off</button><button data-v="1">On</button></div><small>Shows only the one-line summary, key formulas, common mistakes and questions.</small></div>
+      <div class="sg"><span>Calm mode</span><div class="seg" data-set="calm"><button data-v="0">Off</button><button data-v="1">On</button></div><small>Stops moving pictures until you press play.</small></div>
+    </div></div>
+    <div class="sbox">
+      <input id="q" type="search" placeholder="Search any word, topic or formula" autocomplete="off" aria-label="Search the whole book">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <div class="res" id="res" role="listbox" aria-label="Search results"></div>
+    </div>
+  </div>
+</header>
+
+
+<style>
+.skip{position:absolute;left:-999px;top:8px;z-index:99;background:var(--hot);color:#fff;padding:10px 16px;border-radius:10px;font-weight:700}.skip:focus{left:8px}
+.setw{position:relative}
+.setb{display:flex;align-items:center;gap:8px;height:44px;border-radius:22px;border:0;background:#ffffff24;color:#fff;padding:0 14px;font-weight:600;font-size:15px}
+.setb b{font:700 17px Sora,sans-serif}.setb:hover{background:#ffffff38}
+.setp{position:absolute;right:0;top:52px;width:min(360px,92vw);background:var(--bg);color:var(--ink);border-radius:18px;box-shadow:0 20px 60px #0006;padding:18px;z-index:40}
+.setp h3{font-size:18px;margin-bottom:10px}
+.sg{padding:10px 0;border-top:1px solid var(--line)}.sg>span{display:block;font-weight:700;font-size:15px;margin-bottom:6px}.sg small{display:block;color:var(--mute);font-size:13.5px;margin-top:6px;line-height:1.45}
+.seg{display:flex;gap:6px;flex-wrap:wrap}.seg button{flex:1 1 0;min-height:40px;border-radius:10px;border:1.5px solid var(--line);background:var(--soft);color:var(--ink);font-weight:600;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+:root[data-theme=sepia]{color-scheme:light;--bg:#f8f1e3;--soft:#efe5d0;--soft2:#e6d8bc;--ink:#2b2216;--mute:#5a4a35;--line:#dccdb0}
+:root.zoomed .doc{zoom:var(--fz,1)}
+:root.easy body,:root.easy .doc{font-family:"Atkinson Hyperlegible",Verdana,sans-serif;letter-spacing:.035em;word-spacing:.12em}
+:root.easy .doc{line-height:1.95}:root.easy .doc p,:root.easy .doc li{max-width:64ch}
+:root.easy h1,:root.easy h2,:root.easy h3,:root.easy h4{font-family:"Atkinson Hyperlegible",Verdana,sans-serif;letter-spacing:.01em}
+@media(max-width:720px){.top .wrap{position:relative}.setw{position:absolute;top:10px;right:16px}.setw.appw{right:72px}.appw .setp{position:fixed;left:12px;right:12px;top:62px;width:auto;max-height:calc(100vh - 80px);overflow:auto}.setb{height:40px;padding:0 12px}.setb span{display:none}}
+.appw{margin-right:8px}.app-btn{display:block;width:100%;margin:6px 0;padding:10px 14px;border-radius:12px;border:0;background:var(--acc,#2f5bff);color:#fff;font-weight:600;font-size:15px;cursor:pointer}.app-btn:disabled{opacity:.45;cursor:default}.app-st{margin:0 0 10px;font-size:14px;opacity:.85}.app-st[data-off="1"]{color:#e0522f;font-weight:600}#app-prog{width:100%;height:10px}
+#ruler{position:fixed;left:0;right:0;height:3.2em;pointer-events:none;background:#ffd84a33;border-top:2px solid #ffb70088;border-bottom:2px solid #ffb70088;z-index:20;display:none}
+:root.ruler #ruler{display:block}
+:root.rev .topic>.rv-hide{display:none}
+@media print{.top,footer,.toc,.tools,.anim,.video,.setw,.pn,#ruler,.skip{display:none!important}.doc{zoom:1;max-width:none}.sol{display:block!important}.mcq .show,.vbtn{display:none}.topic{break-before:page}.chap{display:block!important}}
+</style>
+<div id="ruler" aria-hidden="true"></div>
+<main id="view"><div class="wrap" style="padding:60px 20px;color:var(--mute)">Loading the book…</div></main>
+
+<style>
+footer{background:var(--deep);color:#fff;padding:40px 0;font-size:16px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px 40px;flex-wrap:wrap;align-items:center}
+footer b{color:#fff;font:700 20px Sora,sans-serif}
+footer .dev{font-weight:600;color:#fff}
+footer .dev i{display:inline-block;width:24px;height:3px;background:var(--hot);vertical-align:middle;margin-right:10px}
+</style>
+<footer><div class="wrap"><div><b>Physicstos</b><div>Every part of physics, explained step by step.</div></div><div class="dev"><i></i>Developed by Santosh Thapa</div></div></footer>
+
+<link rel="stylesheet" href="css/book.css">
+<script defer src="vendor/katex/katex.min.js"></script>
+<script defer src="vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="js/offline.js"></script>
+<script defer src="js/data.js"></script>
+<script defer src="js/toolkit.js"></script>
+<script defer src="chapters/ch01.js"></script>
+<script defer src="chapters/ch02.js"></script>
+<script defer src="chapters/ch03.js"></script>
+<script defer src="chapters/ch04.js"></script>
+<script defer src="chapters/ch05.js"></script>
+<script defer src="chapters/ch06.js"></script>
+<script defer src="chapters/ch07.js"></script>
+<script defer src="chapters/ch08.js"></script>
+<script defer src="chapters/ch09.js"></script>
+<script defer src="chapters/ch10.js"></script>
+<script defer src="chapters/ch11.js"></script>
+<script defer src="chapters/ch12.js"></script>
+<script defer src="chapters/ch13.js"></script>
+<script defer src="chapters/ch14.js"></script>
+<script defer src="chapters/ch15.js"></script>
+<script defer src="chapters/ch16.js"></script>
+<script defer src="chapters/ch17.js"></script>
+<script defer src="chapters/ch18.js"></script>
+<script defer src="chapters/ch19.js"></script>
+<script defer src="chapters/ch20.js"></script>
+<script defer src="chapters/ch21.js"></script>
+<script defer src="chapters/ch22.js"></script>
+<script defer src="chapters/ch23.js"></script>
+<script defer src="chapters/ch24.js"></script>
+<script defer src="chapters/ch25.js"></script>
+<script defer src="chapters/ch26.js"></script>
+<script defer src="chapters/ch27.js"></script>
+<script defer src="chapters/ch28.js"></script>
+<script defer src="chapters/ch29.js"></script>
+<script defer src="chapters/ch30.js"></script>
+<script defer src="chapters/ch31.js"></script>
+<script defer src="chapters/ch32.js"></script>
+<script defer src="chapters/ch33.js"></script>
+<script defer src="chapters/ch34.js"></script>
+<script defer src="chapters/ch35.js"></script>
+<script defer src="chapters/ch36.js"></script>
+<script defer src="chapters/ch37.js"></script>
+<script defer src="chapters/ch38.js"></script>
+<script defer src="chapters/ch39.js"></script>
+<script defer src="chapters/ch40.js"></script>
+<script defer src="chapters/ch41.js"></script>
+<script defer src="chapters/ch42.js"></script>
+<script defer src="chapters/ch43.js"></script>
+<script defer src="chapters/ch44.js"></script>
+<script defer src="chapters/more1.js"></script>
+<script defer src="chapters/more2.js"></script>
+<script defer src="chapters/more3.js"></script>
+<script defer src="chapters/more4.js"></script>
+<script defer src="chapters/q03.js"></script>
+<script defer src="chapters/q01.js"></script>
+<script defer src="chapters/q02.js"></script>
+<script defer src="chapters/c01_03.js"></script>
+<script defer src="chapters/q04_05.js"></script>
+<script defer src="chapters/c04_05.js"></script>
+<script defer src="chapters/q06_07.js"></script>
+<script defer src="chapters/q08_09.js"></script>
+<script defer src="chapters/q10_11.js"></script>
+<script defer src="chapters/q12_13.js"></script>
+<script defer src="chapters/q14_15.js"></script>
+<script defer src="chapters/q16_17.js"></script>
+<script defer src="chapters/q18_19.js"></script>
+<script defer src="chapters/q20_21.js"></script>
+<script defer src="chapters/q22_23.js"></script>
+<script defer src="chapters/q24_25.js"></script>
+<script defer src="chapters/q26_27.js"></script>
+<script defer src="chapters/q28_29.js"></script>
+<script defer src="chapters/q30_31.js"></script>
+<script defer src="chapters/q32_33.js"></script>
+<script defer src="chapters/q34_35.js"></script>
+<script defer src="chapters/q36_37.js"></script>
+<script defer src="chapters/q38_39.js"></script>
+<script defer src="chapters/q40_41.js"></script>
+<script defer src="chapters/q42_44.js"></script>
+<script defer src="js/extras.js"></script>
+<script defer src="js/glossary.js"></script>
+<script defer src="js/lessons/common.js"></script>
+<script defer src="js/lessons/ch01.js"></script>
+<script defer src="js/lessons/ch02.js"></script>
+<script defer src="js/lessons/ch01.timeline.js"></script>
+<script defer src="js/lessons/ch02.timeline.js"></script>
+<script defer src="js/lessons/ch03.js"></script>
+<script defer src="js/lessons/ch04.js"></script>
+<script defer src="js/lessons/ch05.js"></script>
+<script defer src="js/lessons/ch06.js"></script>
+<script defer src="js/lessons/ch08.js"></script>
+<script defer src="js/lessons/ch10.js"></script>
+<script defer src="js/lessons/ch12.js"></script>
+<script defer src="js/lessons/ch14.js"></script>
+<script defer src="js/lessons/ch16.js"></script>
+<script defer src="js/lessons/ch18.js"></script>
+<script defer src="js/lessons/ch20.js"></script>
+<script defer src="js/lessons/ch22.js"></script>
+<script defer src="js/lessons/ch24.js"></script>
+<script defer src="js/lessons/ch26.js"></script>
+<script defer src="js/lessons/ch28.js"></script>
+<script defer src="js/lessons/ch30.js"></script>
+<script defer src="js/lessons/ch32.js"></script>
+<script defer src="js/lessons/ch34.js"></script>
+<script defer src="js/lessons/ch36.js"></script>
+<script defer src="js/lessons/ch38.js"></script>
+<script defer src="js/lessons/ch40.js"></script>
+<script defer src="js/lessons/ch42.js"></script>
+<script defer src="js/lessons/ch44.js"></script>
+<script defer src="js/lessons/ch10.timeline.js"></script>
+<script defer src="js/lessons/ch11.timeline.js"></script>
+<script defer src="js/lessons/ch12.timeline.js"></script>
+<script defer src="js/lessons/ch13.timeline.js"></script>
+<script defer src="js/lessons/ch14.timeline.js"></script>
+<script defer src="js/lessons/ch15.timeline.js"></script>
+<script defer src="js/lessons/ch16.timeline.js"></script>
+<script defer src="js/lessons/ch17.timeline.js"></script>
+<script defer src="js/lessons/ch18.timeline.js"></script>
+<script defer src="js/lessons/ch19.timeline.js"></script>
+<script defer src="js/lessons/ch20.timeline.js"></script>
+<script defer src="js/lessons/ch21.timeline.js"></script>
+<script defer src="js/lessons/ch22.timeline.js"></script>
+<script defer src="js/lessons/ch23.timeline.js"></script>
+<script defer src="js/lessons/ch24.timeline.js"></script>
+<script defer src="js/lessons/ch25.timeline.js"></script>
+<script defer src="js/lessons/ch26.timeline.js"></script>
+<script defer src="js/lessons/ch27.timeline.js"></script>
+<script defer src="js/lessons/ch28.timeline.js"></script>
+<script defer src="js/lessons/ch29.timeline.js"></script>
+<script defer src="js/lessons/ch30.timeline.js"></script>
+<script defer src="js/lessons/ch31.timeline.js"></script>
+<script defer src="js/lessons/ch32.timeline.js"></script>
+<script defer src="js/lessons/ch33.timeline.js"></script>
+<script defer src="js/lessons/ch34.timeline.js"></script>
+<script defer src="js/lessons/ch35.timeline.js"></script>
+<script defer src="js/lessons/ch36.timeline.js"></script>
+<script defer src="js/lessons/ch37.timeline.js"></script>
+<script defer src="js/lessons/ch38.timeline.js"></script>
+<script defer src="js/lessons/ch39.timeline.js"></script>
+<script defer src="js/lessons/ch40.timeline.js"></script>
+<script defer src="js/lessons/ch41.timeline.js"></script>
+<script defer src="js/lessons/ch42.timeline.js"></script>
+<script defer src="js/lessons/ch43.timeline.js"></script>
+<script defer src="js/lessons/ch44.timeline.js"></script>
+<script defer src="js/lessons/ch08.timeline.js"></script>
+<script defer src="js/lessons/ch09.timeline.js"></script>
+<script defer src="js/lessons/ch04.timeline.js"></script>
+<script defer src="js/lessons/ch05.timeline.js"></script>
+<script defer src="js/lessons/ch06.timeline.js"></script>
+<script defer src="js/lessons/ch07.timeline.js"></script>
+<script defer src="js/lessons/ch03.timeline.js"></script>
+<script defer src="js/lesson3d.js"></script>
+<script defer src="js/anims.js"></script>
+<script defer src="js/app.js"></script>
+</body>
+</html>
