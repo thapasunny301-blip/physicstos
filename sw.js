@@ -1,5 +1,5 @@
 /* Physicstos offline service worker. Core files are cached on install; lesson audio is cached when played or when the reader saves the whole book. */
-const VER='pt-v3';const CORE='pt-core-'+VER, MEDIA='pt-media';
+const VER='pt-v4';const CORE='pt-core-'+VER, MEDIA='pt-media';
 self.addEventListener('install',e=>{e.waitUntil((async()=>{const list=await (await fetch('offline-files.json',{cache:'no-store'})).json();const c=await caches.open(CORE);for(let i=0;i<list.core.length;i+=20)await c.addAll(list.core.slice(i,i+20));self.skipWaiting()})())});
 self.addEventListener('activate',e=>{e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('pt-core-')&&k!==CORE)await caches.delete(k);await self.clients.claim()})())});
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;

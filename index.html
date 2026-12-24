@@ -186,6 +186,47 @@ footer .dev i{display:inline-block;width:24px;height:3px;background:var(--hot);v
 <footer><div class="wrap"><div><b>Physicstos</b><div>Every part of physics, explained step by step.</div></div><div class="dev"><i></i>Developed by Santosh Thapa</div></div></footer>
 
 <link rel="stylesheet" href="css/book.css">
+<style>
+/* Textbook page margins, and chapter numbers that fit */
+.wrap.chap{padding-left:max(24px,env(safe-area-inset-left));padding-right:max(24px,env(safe-area-inset-right))}
+.chl .num{border:0;padding:0;margin:0;text-align:center}
+#backb{position:fixed;left:max(14px,env(safe-area-inset-left));bottom:calc(16px + env(safe-area-inset-bottom));z-index:90;display:inline-flex;align-items:center;gap:9px;min-height:48px;max-width:min(74vw,340px);padding:0 18px 0 14px;border:1px solid #ffffff55;border-radius:999px;background:#1634b4;color:#fff;font:700 15.5px/1.2 Inter,system-ui,sans-serif;box-shadow:0 6px 22px #0007}
+#backb[hidden]{display:none}
+#backb b{font-size:21px;line-height:1}
+#backb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#backb:active{transform:scale(.97)}
+body.has-back footer{padding-bottom:86px}
+#backb .bk{display:none}
+@media(max-width:720px){#backb .to{display:none}#backb .bk{display:inline}.step>div{overflow-x:auto;overflow-y:hidden;padding-block:2px}}
+@media print{#backb{display:none!important}}
+</style>
+<button id="backb" type="button" hidden><b aria-hidden="true">←</b><span class="to"></span><span class="bk">Back</span></button>
+<script>
+addEventListener('DOMContentLoaded',()=>{
+/* Back button: chapter -> its section -> all sections -> home. Other pages return to where the reader was. */
+(()=>{
+const b=document.getElementById('backb');if(!b)return;const lab=b.querySelector('span');
+let cur=null,prev='home',focusCh=null;
+const page=()=>{const h=location.hash.slice(1)||'home';const m=h.match(/^ch-(\d+)/);return m?'ch-'+m[1]:h};
+const crumb=()=>{const l=document.querySelectorAll('#view .crumb a');return l.length?l[l.length-1]:null};
+let go=()=>{};
+function upd(){
+ const p=page();if(p!==cur){if(cur!==null)prev=cur;cur=p}
+ let t='Home',to='#home';
+ if(/^ch-/.test(p)){const c=crumb();if(c){t=c.textContent.trim();to=c.getAttribute('href')}}
+ else if(/^sec-/.test(p)){t='All sections';to='#sections'}
+ else if(/^(toolkit|glossary|contents)$/.test(p)&&/^(ch|sec)-/.test(prev)){t='Back';to='#'+prev}
+ const hide=p==='home'||!crumb()&&p!=='sections';
+ b.hidden=hide;document.body.classList.toggle('has-back',!hide);
+ lab.textContent=t;b.setAttribute('aria-label',t==='Back'?'Go back':'Back to '+t);
+ go=()=>{focusCh=/^#sec-/.test(to)&&/^ch-/.test(p)?p:null;location.hash=to};
+ if(focusCh&&/^sec-/.test(p)){const a=document.querySelector('#view a[href="#'+focusCh+'"]');focusCh=null;if(a)a.scrollIntoView({block:'center'})}
+}
+b.addEventListener('click',()=>go());
+addEventListener('hashchange',()=>requestAnimationFrame(upd));upd();
+})();
+});
+</script>
 <script defer src="vendor/katex/katex.min.js"></script>
 <script defer src="vendor/katex/contrib/auto-render.min.js"></script>
 <script defer src="js/offline.js"></script>
